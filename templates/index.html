@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caesar Cipher Tool</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            margin-bottom: 10px;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        .buttons button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .encrypt { background: #007bff; }
+        .decrypt { background: #28a745; }
+        .clear { background: #dc3545; }
+
+        .result {
+            background: #f1f1f1;
+            padding: 10px;
+            margin-top: 12px;
+            border-left: 4px solid #007bff;
+            word-wrap: break-word;
+        }
+
+        .note {
+            font-size: 12px;
+            margin-top: 8px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🔐 Caesar Cipher Tool</h2>
+
+    <form method="POST">
+        <textarea name="text" placeholder="Enter message here...">{{ text }}</textarea>
+
+        <label>Shift Value: <b>{{ shift }}</b></label>
+        <input type="range" name="shift" min="1" max="25" value="{{ shift }}">
+
+        <div class="buttons">
+            <button class="encrypt" name="action" value="encrypt">Encrypt</button>
+            <button class="decrypt" name="action" value="decrypt">Decrypt</button>
+            <button class="clear" type="reset">Clear</button>
+        </div>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <b>Result:</b><br>{{ result }}
+    </div>
+    {% endif %}
+
+    <div class="note">
+        Tip: Encrypt → then Decrypt to get original message
+    </div>
+</div>
+
+</body>
+</html>
